@@ -1,0 +1,73 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Vistula Task Manager</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="script.js" defer></script>
+</head>
+<body>
+
+    <header>
+        <h1>Vistula Task Manager</h1>
+        <p>Organize your tasks and track your progress</p>
+        <p>Student ID: 73947</p>
+    </header>
+
+    <main>
+        <section class="task-form">
+            <h2 id="formTitle">Create a New Task</h2>
+
+            <form id="taskForm">
+                <input type="hidden" id="taskId">
+
+                <label for="title">Task Title</label>
+                <input
+                    type="text"
+                    id="title"
+                    placeholder="Enter task title"
+                    required
+                >
+
+                <label for="description">Description</label>
+                <textarea
+                    id="description"
+                    placeholder="Enter task description"
+                    rows="4"
+                ></textarea>
+
+                <button type="submit" id="submitButton">
+                    Add Task
+                </button>
+
+                <button type="button" id="cancelButton" hidden>
+                    Cancel Edit
+                </button>
+            </form>
+        </section>
+
+        <section class="tasks-section">
+            <div class="section-header">
+                <h2>My Tasks</h2>
+                <button type="button" id="refreshButton">
+                    Refresh Tasks
+                </button>
+            </div>
+
+            <p id="statusMessage" role="status"></p>
+
+            <div id="taskList">
+                <p>Loading tasks...</p>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <p>Imam Hossain | Student ID: 73947</p>
+        <p>Vistula University | Team Project IT</p>
+    </footer>
+
+</body>
+</html>
