@@ -1,6 +1,5 @@
-
 {
-  "supabaseUrl": "https://wweikpaypctqxukxrmwr.supabase.co",
-  "supabaseKey": "sb_publishable_nd8R4iTC79iQrhnOboFmrA_9N0crvkN",
-  "tableName": "tasks"
+    "supabaseUrl":  "https://wweikpaypctqxukxrmwr.supabase.co",
+    "supabasePublishableKey":  "sb_publishable_nd8R4iTC79iQrhnOboFmrA_9N0crvkN",
+    "tableName":  "tasks"
 }

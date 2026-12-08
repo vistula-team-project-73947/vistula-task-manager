@@ -96,7 +96,7 @@ button:disabled {
     cursor: not-allowed;
 }
 
-#submitButton,
+#task-submit,
 #cancelButton {
     margin-top: 18px;
 }
@@ -177,17 +177,17 @@ button:disabled {
     background: #b91c1c;
 }
 
-#statusMessage {
+#status-message {
     margin-bottom: 15px;
     font-size: 14px;
     color: #2563eb;
 }
 
-#statusMessage.error {
+#status-message.error {
     color: #dc2626;
 }
 
-#statusMessage.success {
+#status-message.success {
     color: #15803d;
 }
 

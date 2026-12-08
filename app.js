@@ -2,14 +2,14 @@
 let config;
 let tasks = [];
 
-const taskForm = document.getElementById("taskForm");
-const taskList = document.getElementById("taskList");
-const titleInput = document.getElementById("title");
-const descriptionInput = document.getElementById("description");
+const taskForm = document.getElementById("task-form");
+const taskList = document.getElementById("task-list");
+const titleInput = document.getElementById("task-title");
+const descriptionInput = document.getElementById("task-description");
 const taskId = document.getElementById("taskId");
-const submitButton = document.getElementById("submitButton");
+const submitButton = document.getElementById("task-submit");
 const cancelButton = document.getElementById("cancelButton");
-const statusMessage = document.getElementById("statusMessage");
+const statusMessage = document.getElementById("status-message");
 const formTitle = document.getElementById("formTitle");
 
 function showMessage(message, type = "success") {
@@ -23,7 +23,7 @@ async function apiRequest(method = "GET", query = "", body = null) {
     const options = {
         method: method,
         headers: {
-            "apikey": config.supabaseKey,
+            "apikey": config.supabasePublishableKey,
             "Content-Type": "application/json",
             "Prefer": "return=representation"
         }
@@ -77,17 +77,17 @@ function renderTasks() {
         const card = document.createElement("div");
 
         card.className = task.completed
-            ? "task-card completed"
-            : "task-card";
+            ? "task-card task-item completed"
+            : "task-card task-item";
 
-        const heading = document.createElement("h3");
+        card.dataset.id = task.id; card.dataset.id = task.id; const heading = document.createElement("h3"); heading.className = "task-title"; heading.className = "task-title";
         heading.textContent = task.title;
 
-        const description = document.createElement("p");
+        const description = document.createElement("p"); description.className = "task-description"; description.className = "task-description";
         description.textContent =
             task.description || "No description";
 
-        const status = document.createElement("p");
+        const status = document.createElement("p"); status.className = "task-status"; status.className = "task-status";
         status.textContent = task.completed
             ? "Status: Completed"
             : "Status: Incomplete";
@@ -98,17 +98,17 @@ function renderTasks() {
         actions.append(
             createButton(
                 task.completed ? "Mark Incomplete" : "Mark Complete",
-                "complete-btn",
+                "complete-btn toggle-task",
                 () => toggleTask(task.id, task.completed)
             ),
             createButton(
                 "Edit",
-                "edit-btn",
+                "edit-btn edit-task",
                 () => editTask(task.id)
             ),
             createButton(
                 "Delete",
-                "delete-btn",
+                "delete-btn delete-task",
                 () => deleteTask(task.id)
             )
         );
