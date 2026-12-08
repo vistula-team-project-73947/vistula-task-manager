@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Team Contribution | Vistula Task Manager</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: #f1f5f9;
+            color: #1e293b;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        header {
+            background: linear-gradient(135deg, #1e3a8a, #2563eb);
+            color: white;
+            padding: 40px 20px 55px;
+            text-align: center;
+        }
+
+        .course {
+            font-size: 13px;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+            opacity: 0.85;
+            margin-bottom: 10px;
+        }
+
+        header h1 {
+            font-size: 32px;
+            margin-bottom: 10px;
+        }
+
+        .subtitle {
+            font-size: 15px;
+            opacity: 0.9;
+        }
+
+        main {
+            width: 100%;
+            max-width: 680px;
+            margin: -30px auto 0;
+            padding: 0 20px 40px;
+            flex: 1;
+        }
+
+        .card {
+            background: white;
+            border-radius: 12px;
+            padding: 32px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.07);
+        }
+
+        .card h2 {
+            font-size: 22px;
+            margin-bottom: 14px;
+        }
+
+        .card p {
+            color: #475569;
+            line-height: 1.7;
+            margin-bottom: 18px;
+        }
+
+        code {
+            background: #eff6ff;
+            border: 1px solid #dbeafe;
+            border-radius: 4px;
+            padding: 2px 6px;
+            font-size: 0.9em;
+            color: #1d4ed8;
+            overflow-wrap: anywhere;
+        }
+
+        button {
+            display: inline-block;
+            border: none;
+            border-radius: 7px;
+            padding: 12px 22px;
+            background: #2563eb;
+            color: white;
+            font-family: inherit;
+            font-size: 15px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: background 0.2s, transform 0.1s;
+        }
+
+        button:hover {
+            background: #1d4ed8;
+        }
+
+        button:active {
+            transform: translateY(1px);
+        }
+
+        button:focus-visible,
+        .back-link:focus-visible {
+            outline: 3px solid #93c5fd;
+            outline-offset: 3px;
+        }
+
+        button:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+        }
+
+        .result {
+            display: block;
+            margin-top: 20px;
+            padding: 14px 16px;
+            border: 1px solid #bfdbfe;
+            border-radius: 8px;
+            background: #eff6ff;
+            color: #1e3a8a !important;
+            font-size: 17px;
+            font-weight: bold;
+            line-height: 1.5;
+            overflow-wrap: anywhere;
+        }
+
+        .result:empty {
+            display: none;
+        }
+
+        .result.error {
+            border-color: #fecaca;
+            background: #fef2f2;
+            color: #b91c1c !important;
+        }
+
+        .hint {
+            margin-top: 16px;
+            margin-bottom: 0 !important;
+            font-size: 13px;
+            color: #64748b !important;
+        }
+
+        .back-link {
+            display: inline-block;
+            margin-top: 22px;
+            color: #2563eb;
+            font-weight: bold;
+            text-decoration: none;
+        }
+
+        .back-link:hover {
+            text-decoration: underline;
+        }
+
+        footer {
+            text-align: center;
+            padding: 22px;
+            color: #64748b;
+            font-size: 14px;
+            line-height: 1.8;
+        }
+
+        @media (max-width: 600px) {
+            header {
+                padding: 30px 16px 45px;
+            }
+
+            header h1 {
+                font-size: 25px;
+            }
+
+            main {
+                padding: 0 12px 30px;
+            }
+
+            .card {
+                padding: 22px;
+            }
+
+            button {
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <p class="course">Vistula University · Team Project IT</p>
+        <h1>Team Contribution</h1>
+        <p class="subtitle">Practical Assignment 1 — Team Collaboration</p>
+    </header>
+
+    <main>
+        <section class="card" aria-labelledby="contributor-heading">
+            <h2 id="contributor-heading">Contributor information</h2>
+
+            <p>
+                This page was added by a team member as part of the collaborative
+                part of the assignment. Press the button to read the contributor's
+                student ID from <code>contribution.json</code>.
+            </p>
+
+            <button id="load-contributor" type="button">
+                Show Contributor
+            </button>
+
+            <p
+                id="contributor-student-id"
+                class="result"
+                role="status"
+                aria-live="polite"
+            ></p>
+
+            <p class="hint">
+                The student ID is loaded from the JSON file at runtime and is not
+                hardcoded in this page.
+            </p>
+        </section>
+
+        <a class="back-link" href="index.html">← Back to Task Manager</a>
+    </main>
+
+    <footer>
+        <p>Vistula Task Manager · Vistula University</p>
+    </footer>
+
+    <script>
+        const loadButton = document.getElementById("load-contributor");
+        const output = document.getElementById("contributor-student-id");
+
+        async function loadContributor() {
+            loadButton.disabled = true;
+            output.classList.remove("error");
+            output.textContent = "Loading contributor…";
+
+            try {
+                const response = await fetch("contribution.json", {
+                    cache: "no-store"
+                });
+
+                if (!response.ok) {
+                    throw new Error(
+                        "The request failed with status " + response.status + "."
+                    );
+                }
+
+                const data = await response.json();
+                const studentId = data.contributorStudentId;
+
+                if (typeof studentId !== "string" || studentId.trim() === "") {
+                    throw new Error(
+                        "contributorStudentId is missing from contribution.json."
+                    );
+                }
+
+                output.textContent =
+                    "Contributor Student ID: " + studentId;
+            } catch (error) {
+                output.classList.add("error");
+                output.textContent =
+                    "Unable to load the contributor: " + error.message;
+            } finally {
+                loadButton.disabled = false;
+            }
+        }
+
+        loadButton.addEventListener("click", loadContributor);
+    </script>
+
+</body>
+</html>
